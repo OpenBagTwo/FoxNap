@@ -4,11 +4,11 @@ import json
 import logging
 import os
 import shutil
+from collections.abc import Iterable
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Iterable
 
-from . import assets, utils
+from . import assets
 
 LOGGER = logging.getLogger(__name__)
 
@@ -67,8 +67,7 @@ def generate_datapack(
         )
 
         output_path_as_str = str(output_path)
-        if output_path_as_str.endswith(".zip"):
-            output_path_as_str = output_path_as_str[:-4]
+        output_path_as_str = output_path_as_str.removesuffix(".zip")
         LOGGER.info(
             "Compressing archive and saving as %s",
             Path(output_path_as_str).with_suffix(".zip").absolute(),

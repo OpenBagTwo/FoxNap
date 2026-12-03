@@ -1,41 +1,20 @@
 {
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "foxnap:item/mxtune/viola"
-  },
   "display": {
-    "thirdperson_righthand": {
+    "firstperson_lefthand": {
       "rotation": [
         90,
         0,
-        -75
-      ],
-      "translation": [
-        3,
-        0.5,
-        2
+        210
       ],
       "scale": [
-        0.75,
-        0.75,
-        0.75
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        90,
-        0,
-        -75
+        1,
+        1,
+        1
       ],
       "translation": [
-        3,
-        0.5,
-        2
-      ],
-      "scale": [
-        0.75,
-        0.75,
-        0.75
+        1,
+        -2.5,
+        -5
       ]
     },
     "firstperson_righthand": {
@@ -44,33 +23,54 @@
         0,
         210
       ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
       "translation": [
         1,
         -3,
         -5
-      ],
-      "scale": [
-        1,
-        1,
-        1
       ]
     },
-    "firstperson_lefthand": {
+    "thirdperson_lefthand": {
       "rotation": [
         90,
         0,
-        210
-      ],
-      "translation": [
-        1,
-        -2.5,
-        -5
+        -75
       ],
       "scale": [
-        1,
-        1,
-        1
+        0.75,
+        0.75,
+        0.75
+      ],
+      "translation": [
+        3,
+        0.5,
+        2
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        90,
+        0,
+        -75
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "translation": [
+        3,
+        0.5,
+        2
       ]
     }
+  },
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "foxnap:item/mxtune/viola"
   }
 }

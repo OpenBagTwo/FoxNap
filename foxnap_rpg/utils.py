@@ -3,8 +3,9 @@
 import math
 import os
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable, TypeVar, cast
+from typing import TypeVar, cast
 
 import ffmpeg
 
@@ -71,7 +72,7 @@ def extract_track_duration(track_path: os.PathLike | str) -> int:
         return math.ceil(float(metadata["format"]["duration"]))
     except (KeyError, TypeError, ValueError) as parse_fail:
         raise ValueError(
-            "Could not extract duration from track metadata:" f"\n  {parse_fail}"
+            f"Could not extract duration from track metadata:\n  {parse_fail}"
         )
 
 
@@ -105,9 +106,7 @@ def spec_matches_path(
     file_ext, *file_parts = file_path
     if file_parts[: len(spec_parts)] != spec_parts:
         return False
-    if file_ext == spec_ext or spec_ext == "":
-        return True
-    return False
+    return file_ext == spec_ext or spec_ext == ""
 
 
 def _part_out_path(path: os.PathLike | str) -> tuple[str, ...]:
@@ -190,7 +189,7 @@ def validate_track_numbers(*nums: int | None, check_contiguous: bool = False) ->
     missing: tuple[int, ...] = tuple(
         num
         for num in range(BUILT_IN_DISC_COUNT + 1, max(counter.keys() or (0,)))
-        if num not in counter.keys()
+        if num not in counter
     )
     if len(missing) > wildcard_count:
         if wildcard_count == 0:
@@ -233,14 +232,14 @@ def validate_track_file_specs(*path_specs: os.PathLike | str, strict=False) -> N
     RuntimeError
         If any of the validations fail
     """
-    counter: dict[str, int] = Counter((os.fspath(Path(spec)) for spec in path_specs))
+    counter: dict[str, int] = Counter(os.fspath(Path(spec)) for spec in path_specs)
 
     # TODO: check for invalid file specs. But what is an invalid filename on *nix?
 
     conflicts_report: str = _generate_dupes_report(counter)
 
     parted_specs: list[tuple[str, ...]] = sorted(
-        _part_out_path(spec) for spec in counter.keys()
+        _part_out_path(spec) for spec in counter
     )
 
     for spec in parted_specs:
@@ -257,7 +256,7 @@ def validate_track_file_specs(*path_specs: os.PathLike | str, strict=False) -> N
                 )
             elif strict:
                 if spec[0] == "":  # if spec has no extension
-                    reference_ext, *reference_parts = reference_spec
+                    _, *reference_parts = reference_spec
                     if spec_matches_path(("", *reference_parts), spec):
                         spec_path = _reassemble_path(*spec)
                         reference_path = _reassemble_path(*reference_spec)
@@ -266,9 +265,10 @@ def validate_track_file_specs(*path_specs: os.PathLike | str, strict=False) -> N
                             " may also match files matching"
                             f" '{reference_path}'"
                         )
-
-                # regex will go here, and BOY WILL IT BE FUN
-                # TO PROVE THOSE ARE MUTUALLY EXCLUSIVE
+                else:
+                    pass
+                    # regex will go here, and BOY WILL IT BE FUN
+                    # TO PROVE THOSE ARE MUTUALLY EXCLUSIVE
 
     if conflicts_report:
         raise RuntimeError(
@@ -285,5 +285,5 @@ def _generate_dupes_report(counts: dict[T, int]) -> str:
         items = counts.items()
     for value, count in items:
         if count > 1:
-            dupes_report += f"\n - {repr(value)} is included {count} times"
+            dupes_report += f"\n - {value!r} is included {count} times"
     return dupes_report

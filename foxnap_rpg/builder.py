@@ -153,7 +153,7 @@ class TrackBuilder(AbstractContextManager):
             *(spec.path_spec for spec in specs),
             strict=self.defaults["strict_file_checking"],
         )
-        if not all((spec.distinct for spec in specs)):
+        if not all(spec.distinct for spec in specs):
             raise NotImplementedError("Multitrack specs are not currently supported")
 
     def add_spec(self, spec: Spec) -> None:
@@ -241,7 +241,7 @@ class TrackBuilder(AbstractContextManager):
                 if not validation_fail.args[0].startswith(
                     "There are more missing track numbers"
                 ):
-                    raise validation_fail
+                    raise
 
                 missing_message = validation_fail.args[0]
 

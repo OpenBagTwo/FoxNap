@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "foxnap:item/cello"
+    "model": "foxnap:item/cello",
+    "type": "minecraft:model"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "foxnap:item/oboe"
+    "model": "foxnap:item/oboe",
+    "type": "minecraft:model"
   }
 }

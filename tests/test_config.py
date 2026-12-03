@@ -4,7 +4,7 @@ import csv
 import json
 import os
 from pathlib import Path
-from typing import Any, NamedTuple
+from typing import Any
 
 import pytest
 
@@ -99,6 +99,6 @@ class TestConfigParsing:
                 config_file, fieldnames=Spec._fields, delimiter=delimiter
             )
             writer.writeheader()
-            writer.writerows((spec._asdict() for spec in spec_list))
+            writer.writerows(spec._asdict() for spec in spec_list)
 
         assert read_specs_from_config_file(tmp_path / "config.csv") == spec_list

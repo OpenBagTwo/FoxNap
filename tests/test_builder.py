@@ -241,10 +241,12 @@ class TestBuildingTracks:
         # to avoid contiguousness check
         track_builder._specs.append(Spec(Path("Music/world.aac"), required=True))
 
-        with pytest.raises(RuntimeError, match=r"(world.aac).*(required)"):
-            with track_builder:
-                track_1 = track_builder[Path.home() / "Music" / "i love you.mp3"]
-                track_4 = track_builder[Path.home() / "Music" / "hello.mp3"]
+        with (
+            pytest.raises(RuntimeError, match=r"(world.aac).*(required)"),
+            track_builder,
+        ):
+            track_1 = track_builder[Path.home() / "Music" / "i love you.mp3"]
+            track_4 = track_builder[Path.home() / "Music" / "hello.mp3"]
 
         # to check explicitly that the raise is on exit
         assert (track_4.num, track_1.num, track_builder.n_discs) == (4, 1, 4)
@@ -256,10 +258,9 @@ class TestBuildingTracks:
         track_builder.add_spec(Spec(Path("Music/world.aac"), num=5))
         track_builder.start_at = 4
 
-        with pytest.raises(RuntimeError, match="5"):
-            with track_builder:
-                track = track_builder[Path.home() / "Music" / "i love you.mp3"]
-                _ = track_builder[Path.home() / "Music" / "hello.mp3"]
+        with pytest.raises(RuntimeError, match="5"), track_builder:
+            track = track_builder[Path.home() / "Music" / "i love you.mp3"]
+            _ = track_builder[Path.home() / "Music" / "hello.mp3"]
 
         # to check explicitly that the raise is on exit
         assert (track.num, track_builder.n_discs) == (6, 6)
@@ -326,7 +327,7 @@ class TestBuildingTracks:
         assert track_builder.n_discs == 4
 
         assert len(caplog.record_tuples) >= 1
-        assert any(("default spec" in record[2] for record in caplog.record_tuples))
+        assert any("default spec" in record[2] for record in caplog.record_tuples)
 
     def test_unspecified_input_files_can_be_set_to_warn(
         self, track_builder, caplog, lock_built_in_track_count
@@ -385,5 +386,5 @@ class TestBuildingTracks:
                 )
                 _ = track_builder[Path.home() / "Music" / "hello.mp3"]
 
-        assert all((track.num == 1 for track in track_ones))
+        assert all(track.num == 1 for track in track_ones)
         assert track_builder.n_discs == 4

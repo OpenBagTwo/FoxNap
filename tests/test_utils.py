@@ -143,7 +143,7 @@ class TestValidateTrackNumbers:
             )
 
     def test_raise_if_range_contains_dupes(self):
-        expected = r"(.|\s)*".join(
+        expected = r"(.|\s)*".join(  # noqa: FLY002
             (
                 r"4 is included 2 times",
                 r"16 is included 3 times",
@@ -203,7 +203,7 @@ class TestValidateTrackFileSpecs:
         )
 
     def test_raise_when_specs_contain_literal_dupes(self):
-        expected = r"(.|\s)*".join(
+        expected = r"(.|\s)*".join(  # noqa:FLY002
             (
                 r"'hello' is included 2 times",
                 r"'world.mp3' is included 3 times",
@@ -243,7 +243,7 @@ class TestValidateTrackFileSpecs:
             utils.validate_track_file_specs(full_path, short_path)
 
     def test_raise_when_theres_a_conflict_with_extensionless_files(self):
-        expected = rf"'hello.m4a' would also match any files matching 'hello'"
+        expected = r"'hello.m4a' would also match any files matching 'hello'"
 
         with pytest.raises(RuntimeError, match=expected):
             utils.validate_track_file_specs("hello", "hello.m4a")

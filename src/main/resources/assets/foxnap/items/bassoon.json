@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "foxnap:item/bassoon"
+    "model": "foxnap:item/bassoon",
+    "type": "minecraft:model"
   }
 }

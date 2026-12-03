@@ -1,41 +1,20 @@
 {
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "foxnap:item/mxtune/sax_alto"
-  },
   "display": {
-    "thirdperson_righthand": {
+    "firstperson_lefthand": {
       "rotation": [
-        -30,
-        60,
-        0
-      ],
-      "translation": [
-        2,
-        -5,
+        -15,
+        -80,
         0
       ],
       "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        -30,
-        240,
-        0
+        1.5,
+        1.5,
+        1.5
       ],
       "translation": [
-        2,
-        -5,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1
+        -2,
+        -15,
+        -15
       ]
     },
     "firstperson_righthand": {
@@ -44,33 +23,54 @@
         80,
         0
       ],
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
       "translation": [
         2,
         -15,
         -15
-      ],
-      "scale": [
-        1.5,
-        1.5,
-        1.5
       ]
     },
-    "firstperson_lefthand": {
+    "thirdperson_lefthand": {
       "rotation": [
-        -15,
-        -80,
+        -30,
+        240,
         0
       ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
       "translation": [
-        -2,
-        -15,
-        -15
+        2,
+        -5,
+        0
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -30,
+        60,
+        0
       ],
       "scale": [
-        1.5,
-        1.5,
-        1.5
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        2,
+        -5,
+        0
       ]
     }
+  },
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "foxnap:item/mxtune/sax_alto"
   }
 }

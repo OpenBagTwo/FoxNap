@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "foxnap:item/placeholder"
+    "model": "foxnap:item/placeholder",
+    "type": "minecraft:model"
   }
 }

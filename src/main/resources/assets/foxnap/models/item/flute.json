@@ -1,41 +1,20 @@
 {
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "foxnap:item/mxtune/flute"
-  },
   "display": {
-    "thirdperson_righthand": {
+    "firstperson_lefthand": {
       "rotation": [
-        30,
         0,
+        -180,
         90
       ],
-      "translation": [
-        3,
-        0.5,
-        2
-      ],
       "scale": [
-        0.55,
-        0.55,
-        0.55
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        30,
-        180,
-        90
+        1,
+        1,
+        1
       ],
       "translation": [
-        -5,
-        0.5,
-        2
-      ],
-      "scale": [
-        0.55,
-        0.55,
-        0.55
+        -10,
+        -6,
+        -10
       ]
     },
     "firstperson_righthand": {
@@ -44,33 +23,54 @@
         0,
         90
       ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
       "translation": [
         5,
         -6,
         -10
-      ],
-      "scale": [
-        1,
-        1,
-        1
       ]
     },
-    "firstperson_lefthand": {
+    "thirdperson_lefthand": {
       "rotation": [
-        0,
-        -180,
+        30,
+        180,
         90
       ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ],
       "translation": [
-        -10,
-        -6,
-        -10
+        -5,
+        0.5,
+        2
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        30,
+        0,
+        90
       ],
       "scale": [
-        1,
-        1,
-        1
+        0.55,
+        0.55,
+        0.55
+      ],
+      "translation": [
+        3,
+        0.5,
+        2
       ]
     }
+  },
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "foxnap:item/mxtune/flute"
   }
 }

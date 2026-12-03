@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "foxnap:item/clarinet"
+    "model": "foxnap:item/clarinet",
+    "type": "minecraft:model"
   }
 }

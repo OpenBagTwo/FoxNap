@@ -3,11 +3,8 @@ package net.openbagtwo.foxnap.villagers;
 import static net.openbagtwo.foxnap.FoxNap.LOGGER;
 import static net.openbagtwo.foxnap.FoxNap.MOD_ID;
 
-
 import com.google.common.collect.ImmutableSet;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import java.util.List;
-import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,8 +12,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.level.block.Blocks;
 import net.openbagtwo.foxnap.FoxNap;
@@ -30,25 +28,26 @@ public class Conductor {
   public static final SoundEvent CONDUCTOR_WORK_SOUND = InstrumentRegistry.registerInstrumentSound(
       "condutor_baton");
 
-  private static VillagerProfession makeConductor() {
+  private static void makeConductor() {
 
-    Identifier poi_id = Identifier.fromNamespaceAndPath(MOD_ID, "conductor_poi");
-    PoiHelper.register(poi_id, 1, 1,
-        // hoping this is in chunks?
-        ImmutableSet.copyOf(Blocks.JUKEBOX.getStateDefinition().getPossibleStates())
+    ResourceKey<PoiType> poi_id = ResourceKey.create(
+        Registries.POINT_OF_INTEREST_TYPE,
+        Identifier.fromNamespaceAndPath(MOD_ID, "conductor_poi")
+    );
+    PoiTypes.register(
+        poi_id,
+        ImmutableSet.copyOf(Blocks.JUKEBOX.getStateDefinition().getPossibleStates()),
+        1,
+        1
     );
 
-    return Registry.register(
+    Registry.register(
         BuiltInRegistries.VILLAGER_PROFESSION,
         Identifier.fromNamespaceAndPath(MOD_ID, "conductor"),
         new VillagerProfession(
             Component.literal("conductor"),
-            entry -> entry.is(
-                ResourceKey.create(BuiltInRegistries.POINT_OF_INTEREST_TYPE.key(), poi_id)
-            ),
-            entry -> entry.is(
-                ResourceKey.create(BuiltInRegistries.POINT_OF_INTEREST_TYPE.key(), poi_id)
-            ),
+            entry -> entry.is(poi_id),
+            entry -> entry.is(poi_id),
             ImmutableSet.of(),
             ImmutableSet.of(),
             CONDUCTOR_WORK_SOUND,
@@ -62,7 +61,6 @@ public class Conductor {
         )
     );
   }
-
 
   /**
    * Register FoxNap's custom villager profession and all their trades.

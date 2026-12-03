@@ -1,5 +1,5 @@
 plugins {
-    id "net.fabricmc.fabric-loom" version '1.15-SNAPSHOT'
+    id "net.fabricmc.fabric-loom" version '1.19-SNAPSHOT'
     id "fr.brouillard.oss.gradle.jgitver" version "0.9.1"
     id 'com.gradleup.shadow' version '9.3.1'
 }
@@ -18,7 +18,7 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:$project.loader_version"
 
     // Fabric API
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
     // ModMenu support
     implementation("com.terraformersmc:modmenu:${project.modmenu_version}")

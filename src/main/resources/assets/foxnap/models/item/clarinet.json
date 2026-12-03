@@ -1,41 +1,20 @@
 {
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "foxnap:item/mxtune/clarinet"
-  },
   "display": {
-    "thirdperson_righthand": {
+    "firstperson_lefthand": {
       "rotation": [
-        90,
-        0,
-        45
-      ],
-      "translation": [
-        0,
+        50,
         0,
         0
       ],
       "scale": [
-        0.55,
-        0.55,
-        0.55
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        90,
-        0,
-        45
+        1,
+        1,
+        1
       ],
       "translation": [
         0,
-        0,
-        0
-      ],
-      "scale": [
-        0.55,
-        0.55,
-        0.55
+        -6,
+        -10
       ]
     },
     "firstperson_righthand": {
@@ -44,33 +23,54 @@
         0,
         0
       ],
-      "translation": [
-        0,
-        -6,
-        -10
-      ],
       "scale": [
         1,
         1,
         1
+      ],
+      "translation": [
+        0,
+        -6,
+        -10
       ]
     },
-    "firstperson_lefthand": {
+    "thirdperson_lefthand": {
       "rotation": [
-        50,
+        90,
         0,
-        0
+        45
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
       ],
       "translation": [
         0,
-        -6,
-        -10
+        0,
+        0
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        90,
+        0,
+        45
       ],
       "scale": [
-        1,
-        1,
-        1
+        0.55,
+        0.55,
+        0.55
+      ],
+      "translation": [
+        0,
+        0,
+        0
       ]
     }
+  },
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "foxnap:item/mxtune/clarinet"
   }
 }

@@ -1,41 +1,20 @@
 {
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "foxnap:item/mxtune/violin"
-  },
   "display": {
-    "thirdperson_righthand": {
+    "firstperson_lefthand": {
       "rotation": [
         90,
         0,
-        -75
-      ],
-      "translation": [
-        3,
-        0.5,
-        2
+        210
       ],
       "scale": [
-        0.55,
-        0.55,
-        0.55
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        90,
+        0.75,
+        0.75,
+        0.75
+      ],
+      "translation": [
         0,
-        -75
-      ],
-      "translation": [
-        3,
-        0.5,
-        2
-      ],
-      "scale": [
-        0.55,
-        0.55,
-        0.55
+        -2.5,
+        -3
       ]
     },
     "firstperson_righthand": {
@@ -44,33 +23,54 @@
         0,
         210
       ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
       "translation": [
         0,
         -3,
         -3
-      ],
-      "scale": [
-        0.75,
-        0.75,
-        0.75
       ]
     },
-    "firstperson_lefthand": {
+    "thirdperson_lefthand": {
       "rotation": [
         90,
         0,
-        210
-      ],
-      "translation": [
-        0,
-        -2.5,
-        -3
+        -75
       ],
       "scale": [
-        0.75,
-        0.75,
-        0.75
+        0.55,
+        0.55,
+        0.55
+      ],
+      "translation": [
+        3,
+        0.5,
+        2
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        90,
+        0,
+        -75
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "translation": [
+        3,
+        0.5,
+        2
       ]
     }
+  },
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "foxnap:item/mxtune/violin"
   }
 }

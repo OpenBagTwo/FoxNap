@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "foxnap:item/tuba"
+    "model": "foxnap:item/tuba",
+    "type": "minecraft:model"
   }
 }

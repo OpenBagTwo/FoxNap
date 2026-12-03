@@ -149,7 +149,7 @@ def generate_resource_pack(
         root = Path(tmpdir)
 
         if license_file:
-            LOGGER.info(f"Copying in license file {repr(os.fspath(license_file))}")
+            LOGGER.info(f"Copying in license file {os.fspath(license_file)!r}")
             shutil.copy(license_file, root / Path(license_file).name)
         else:
             LOGGER.info("Skipping license file--none specified.")
@@ -271,8 +271,7 @@ def generate_resource_pack(
             json.dump(generate_lang_file(*tracks), f, **json_opts)
 
         output_path_as_str = str(output_path)
-        if output_path_as_str.endswith(".zip"):
-            output_path_as_str = output_path_as_str[:-4]
+        output_path_as_str = output_path_as_str.removesuffix(".zip")
         LOGGER.info(
             "Compressing archive and saving as"
             f" {Path(output_path_as_str).with_suffix('.zip').absolute()}"
@@ -475,7 +474,7 @@ def extract_album_art(track: os.PathLike | str) -> Image.Image | None:
         except FileNotFoundError:
             metadata = ffmpeg.probe(track_path)
     except ffmpeg.Error as could_not_probe:
-        LOGGER.warning(f"Could not probe track {track_path}:" f"\n\t{could_not_probe}")
+        LOGGER.warning(f"Could not probe track {track_path}:\n\t{could_not_probe}")
         return None
     if "video" not in (stream["codec_type"] for stream in metadata["streams"]):
         return None
@@ -491,8 +490,7 @@ def extract_album_art(track: os.PathLike | str) -> Image.Image | None:
                 ).overwrite_output().run(capture_stdout=True)
         except ffmpeg.Error as extraction_fail:
             LOGGER.warning(
-                f"Could not extract album art from {track_path}:"
-                f"\n\t{extraction_fail}"
+                f"Could not extract album art from {track_path}:\n\t{extraction_fail}"
             )
             return None
 

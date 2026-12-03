@@ -23,10 +23,9 @@ def _get_cwd() -> Path:
     """Get the folder that should be considered the current working directory,
     which will be different depending on whether this is being run from inside
     a PyInstaller bundle"""
-    if getattr(sys, "frozen", False):
-        if hasattr(sys, "_MEIPASS"):
-            # then we're inside a PyInstaller bundle
-            return Path(sys.argv[0]).parent
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        # then we're inside a PyInstaller bundle
+        return Path(sys.argv[0]).parent
     return Path(".")
 
 
@@ -254,7 +253,7 @@ def resolve_tracks(
                     yield builder[input_file]
                 except ValueError as oh_no:
                     LOGGER.warning(
-                        f"Could not parse {input_file}:" f"\n  {oh_no}" "\n\nSkipping."
+                        f"Could not parse {input_file}:\n  {oh_no}\n\nSkipping."
                     )
             else:
                 continue

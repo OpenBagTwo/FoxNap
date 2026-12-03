@@ -1,8 +1,50 @@
 {
+  "bassoon": {
+    "category": "record",
+    "sounds": [
+      "foxnap:instruments/bassoon_c4_phrase_mezzo-forte_tenuto"
+    ]
+  },
+  "cello": {
+    "category": "record",
+    "sounds": [
+      "foxnap:instruments/cello_e3_phrase_cresc-decresc_arco-normal"
+    ]
+  },
+  "clarinet": {
+    "category": "record",
+    "sounds": [
+      "foxnap:instruments/clarinet_f3_long_mezzo-forte_minor-trill"
+    ]
+  },
+  "condutor_baton": {
+    "category": "record",
+    "sounds": [
+      "foxnap:instruments/whip__025_forte_struck-together"
+    ]
+  },
+  "flute": {
+    "category": "record",
+    "sounds": [
+      "foxnap:instruments/flute_cs6_phrase_mezzo-forte_tremolo"
+    ]
+  },
+  "oboe": {
+    "category": "record",
+    "sounds": [
+      "foxnap:instruments/oboe_cs5_phrase_mezzo-forte_tenuto"
+    ]
+  },
   "placeholder": {
     "category": "record",
     "sounds": [
       "foxnap:records/silence"
+    ]
+  },
+  "saxophone": {
+    "category": "record",
+    "sounds": [
+      "foxnap:instruments/saxophone_fs4_long_mezzo-forte_glissando"
     ]
   },
   "track_1": {
@@ -47,48 +89,6 @@
       "foxnap:records/army_band_rimsky_korsakov_flight_of_the_bumblebee"
     ]
   },
-  "condutor_baton": {
-    "category": "record",
-    "sounds": [
-      "foxnap:instruments/whip__025_forte_struck-together"
-    ]
-  },
-  "bassoon": {
-    "category": "record",
-    "sounds": [
-      "foxnap:instruments/bassoon_c4_phrase_mezzo-forte_tenuto"
-    ]
-  },
-  "cello": {
-    "category": "record",
-    "sounds": [
-      "foxnap:instruments/cello_e3_phrase_cresc-decresc_arco-normal"
-    ]
-  },
-  "clarinet": {
-    "category": "record",
-    "sounds": [
-      "foxnap:instruments/clarinet_f3_long_mezzo-forte_minor-trill"
-    ]
-  },
-  "flute": {
-    "category": "record",
-    "sounds": [
-      "foxnap:instruments/flute_cs6_phrase_mezzo-forte_tremolo"
-    ]
-  },
-  "oboe": {
-    "category": "record",
-    "sounds": [
-      "foxnap:instruments/oboe_cs5_phrase_mezzo-forte_tenuto"
-    ]
-  },
-  "saxophone": {
-    "category": "record",
-    "sounds": [
-      "foxnap:instruments/saxophone_fs4_long_mezzo-forte_glissando"
-    ]
-  },
   "trombone": {
     "category": "record",
     "sounds": [
@@ -119,5 +119,4 @@
       "foxnap:instruments/violin_cs4_phrase_mezzo-forte_arco-glissando"
     ]
   }
-
 }

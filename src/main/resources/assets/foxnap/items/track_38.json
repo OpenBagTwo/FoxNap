@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "foxnap:item/track_38"
+    "model": "foxnap:item/track_38",
+    "type": "minecraft:model"
   }
 }

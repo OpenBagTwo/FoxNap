@@ -1,5 +1,4 @@
 from importlib.resources import files
-from typing import Any
 
 PACK_ICON = files("foxnap_rpg.assets") / "pack.png"
 RECORD_TEMPLATE = files("foxnap_rpg.assets") / "template_black.png"
@@ -36,4 +35,4 @@ DP_MCMETA: str = r"""{
 }
 """
 
-__all__ = ["PACK_ICON", "RECORD_TEMPLATE", "COLORED_VINYL_TEMPLATE", "MCMETA"]
+__all__ = ["COLORED_VINYL_TEMPLATE", "MCMETA", "PACK_ICON", "RECORD_TEMPLATE"]

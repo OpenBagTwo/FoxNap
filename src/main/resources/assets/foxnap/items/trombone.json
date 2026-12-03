@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "foxnap:item/trombone"
+    "model": "foxnap:item/trombone",
+    "type": "minecraft:model"
   }
 }
