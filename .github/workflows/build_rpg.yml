@@ -6,7 +6,7 @@ on: # run on any push to the primary branch
   pull_request:
   push:
     branches:
-    - 26.1
+    - 26.4
 
 jobs:
   test_and_build_rpg:
@@ -17,7 +17,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
       with:
-        fetch-depth: 0    # TODO: try removing this after the initial release
+        fetch-depth: 0      # TODO: try removing this after the initial release
     - name: Set up Python 3.12
       uses: actions/setup-python@v5
       with:
