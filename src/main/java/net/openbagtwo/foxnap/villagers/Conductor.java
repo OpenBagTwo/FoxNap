@@ -5,6 +5,7 @@ import static net.openbagtwo.foxnap.FoxNap.MOD_ID;
 
 import com.google.common.collect.ImmutableSet;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -34,11 +35,10 @@ public class Conductor {
         Registries.POINT_OF_INTEREST_TYPE,
         Identifier.fromNamespaceAndPath(MOD_ID, "conductor_poi")
     );
-    PoiTypes.register(
-        poi_id,
-        ImmutableSet.copyOf(Blocks.JUKEBOX.getStateDefinition().getPossibleStates()),
+    PoiHelper.register(poi_id.identifier(),
         1,
-        1
+        1,
+        ImmutableSet.copyOf(Blocks.JUKEBOX.getStateDefinition().getPossibleStates())
     );
 
     Registry.register(
