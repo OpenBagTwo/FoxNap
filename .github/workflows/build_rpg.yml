@@ -17,7 +17,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
       with:
-        fetch-depth: 0      # TODO: try removing this after the initial release
+        fetch-depth: 0        # TODO: try removing this after the initial release
     - name: Set up Python 3.12
       uses: actions/setup-python@v5
       with:
@@ -50,8 +50,8 @@ jobs:
       if: ${{ runner.os == 'macOS' && steps.cache-ffmpeg.outputs.cache-hit != 'true' }}
       run: |
         mkdir ffmpeg-release
-        wget --trust-server-names https://evermeet.cx/ffmpeg/getrelease/zip -O ffmpeg-release/ffmpeg-release.zip
-        wget --trust-server-names https://evermeet.cx/ffmpeg/getrelease/ffprobe/zip  -O ffmpeg-release/ffprobe-release.zip
+        wget --trust-server-names https://evermeet.cx/ffmpeg/ffmpeg-9.1.zip -O ffmpeg-release/ffmpeg-release.zip
+        wget --trust-server-names https://evermeet.cx/ffmpeg/ffprobe-9.1.zip  -O ffmpeg-release/ffprobe-release.zip
     - name: Place ffmpeg binaries in correct folder (Mac)
       if: ${{  runner.os == 'macOS' }}
       run: |
